@@ -22,6 +22,13 @@ function Profile({ user }) {
         >
           Update profile
         </Button>
+        <Button
+          variant="outlined"
+          size="large"
+          sx={{ mt: 2 }}
+        >
+          Logout
+        </Button>
       </Box>
     </Container>
   );

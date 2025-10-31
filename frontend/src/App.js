@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import Login from './Login';
-import Profile from './Profile';
+import Login from './components/Login';
+import Profile from './components/Profile';
+import { ROUTES } from './routes';
 import './App.css';
 
 function App() {
@@ -15,12 +16,12 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route 
-          path="/" 
-          element={user ? <Navigate to="/profile" replace /> : <Login onLogin={handleLogin} />} 
+          path={ROUTES.HOME}
+          element={user ? <Navigate to={ROUTES.PROFILE} replace /> : <Login onLogin={handleLogin} />} 
         />
         <Route 
-          path="/profile" 
-          element={user ? <Profile user={user} /> : <Navigate to="/" replace />} 
+          path={ROUTES.PROFILE}
+          element={user ? <Profile user={user} /> : <Navigate to={ROUTES.HOME} replace />} 
         />
       </Routes>
     </BrowserRouter>
