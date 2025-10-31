@@ -5,7 +5,7 @@ import { createRequire } from 'module';
 import Sequelize from 'sequelize';
 
 const require = createRequire(import.meta.url);
-const configModule = require('../config/config.js');
+const configModule = require('../config/config.cjs');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
