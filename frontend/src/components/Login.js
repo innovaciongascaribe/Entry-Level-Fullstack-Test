@@ -1,21 +1,33 @@
 import React from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { Container, Box, TextField, Button, Typography, Paper } from '@mui/material';
+import { ROUTES } from '../routes';
+import { Link } from 'react-router-dom';
 
 function Login({ onLogin }) {
   const { control, handleSubmit, formState: { errors }, setError } = useForm();
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     // Check if both email and password are correct
-    if (data.email === 'admin@example.com' && data.password === 'admin') {
-      // Login successful
-      onLogin({ firstName: 'Admin' });
-    } else {
-      // Login failed
-      setError('password', {
-        type: 'manual',
-        message: 'Credenciales inválidas',
+    try {
+      const response = await fetch("http:localhost:3001/auth/register",{
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringfy(data)
       });
+      const result = await response.json();
+
+      if (!response.ok){
+        setError("general", {
+          message: result.error
+        })
+      }
+
+      alert("Cuenta creada")
+    } catch (error) {
+      setError("general", {
+          message: "Error al crear cuenta"
+        })
     }
   };
 
@@ -87,6 +99,7 @@ function Login({ onLogin }) {
             >
               Iniciar sesión
             </Button>
+            <Link to={ROUTES.REGISTER}> ¿No tienes cuenta? Registrate</Link>
           </Box>
         </Paper>
       </Box>
