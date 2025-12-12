@@ -2,10 +2,17 @@ import React from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { Container, Box, TextField, Button, Typography, Paper } from '@mui/material';
 
-function Login({ onLogin }) {
-  const { control, handleSubmit, formState: { errors }, setError } = useForm();
+import { Link } from 'react-router-dom';
+import { usersFetch } from '../utils/auth.js';
 
-  const onSubmit = (data) => {
+function Login({ onLogin }) {
+  
+ usersFetch()
+  const { control, handleSubmit, formState: { errors }, setError } = useForm();
+  
+  const   onSubmit = (data) => {
+   
+    usersFetch()
     // Check if both email and password are correct
     if (data.email === 'admin@example.com' && data.password === 'admin') {
       // Login successful
@@ -79,6 +86,14 @@ function Login({ onLogin }) {
                 />
               )}
             />
+            <Typography component="h1" variant="h5" align="center" gutterBottom>
+            no tienes una cuenta?
+          </Typography>
+          <Link to={"/register"}>
+          <Typography component="h1" variant="h5" align="center" gutterBottom>
+            registrate aqui
+          </Typography>
+          </Link>
             <Button
               type="submit"
               fullWidth

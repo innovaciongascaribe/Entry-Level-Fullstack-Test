@@ -2,21 +2,21 @@ require('dotenv/config');
 
 module.exports = {
   development: {
-    username: process.env.DB_USER || 'myuser',
-    password: process.env.DB_PASSWORD || 'mypassword',
-    database: process.env.DB_NAME || 'mydatabase',
+    username: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || 'Qwe.123*',
+    database: process.env.DB_NAME || 'usuariosDB',
     host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 5432,
-    dialect: 'postgres',
+    port: process.env.DB_PORT || 3001,
+    dialect: 'mysql',
     logging: console.log
   },
   test: {
-    username: process.env.DB_USER || 'testuser',
-    password: process.env.DB_PASSWORD || 'testpassword',
-    database: process.env.DB_NAME || 'testdatabase',
+    username: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || 'Qwe.123*',
+    database: process.env.DB_NAME || 'usuariosDB',
     host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 5432,
-    dialect: 'postgres',
+    port: process.env.DB_PORT || 3001,
+    dialect: 'mysql',
     logging: false
   },
   production: {
@@ -25,7 +25,7 @@ module.exports = {
     database: process.env.DB_NAME,
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
-    dialect: 'postgres',
+    dialect: 'mysql',
     logging: false
   }
 };

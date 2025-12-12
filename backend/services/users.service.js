@@ -11,3 +11,7 @@ export const getUsers = async () => {
     throw error;
   }
 };
+
+export const createdUsers = async (data) => {
+ return await User.create(data)
+ }

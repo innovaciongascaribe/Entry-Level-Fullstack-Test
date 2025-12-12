@@ -4,6 +4,7 @@ import Login from './components/Login';
 import Profile from './components/Profile';
 import { ROUTES } from './routes';
 import './App.css';
+import Register from './components/Register';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -19,6 +20,11 @@ function App() {
           path={ROUTES.HOME}
           element={user ? <Navigate to={ROUTES.PROFILE} replace /> : <Login onLogin={handleLogin} />} 
         />
+        <Route 
+          path={ROUTES.REGISTER}
+          element={user ? <Navigate to={ROUTES.PROFILE} replace /> : <Register onLogin={handleLogin} />} 
+        />
+        
         <Route 
           path={ROUTES.PROFILE}
           element={user ? <Profile user={user} /> : <Navigate to={ROUTES.HOME} replace />} 
